@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío Técnico: Simuladores Interactivos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>DESAFÍO TÉCNICO DE PROGRAMACIÓN WEB</h1>
+        <p class="subtitle">Desarrollo de Simuladores Interactivos con Lógica Matemática</p>
+    </header>
+
+    <main class="container">
+        
+        <section class="card">
+            <h2>Ejercicio 1: Simulador de Transferencia de Calor (Ley de Enfriamiento)</h2>
+            <p class="formula-box">Fórmula: $T = T_s + (T_0 - T_s) \cdot e^{-k \cdot t}$</p>
+            
+            <form id="form-calor" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <label for="t0">Temperatura Inicial ($T_0$):</label>
+                    <input type="number" id="t0" value="120" step="any" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ts">Temperatura del Entorno ($T_s$):</label>
+                    <input type="number" id="ts" value="38" step="any" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="k">Constante de Enfriamiento ($k$):</label>
+                    <input type="number" id="k" value="0.45" step="any" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="t">Tiempo en horas ($t$):</label>
+                    <input type="number" id="t" value="3" step="any" min="0" required>
+                </div>
+                
+                <button type="button" id="btn-calcular-calor">Calcular Temperatura</button>
+            </form>
+
+            <div id="resultado-calor" class="result-box hidden">
+                </div>
+        </section>
+
+        <section class="card">
+            <h2>Ejercicio 2: Calculador de Combinaciones Complejas (Caso Sorteo)</h2>
+            <p class="formula-box">Fórmula General: $C(n, r) = \frac{n!}{r! \cdot (n - r)!}$</p>
+            
+            <form id="form-combinaciones" onsubmit="event.preventDefault();">
+                <h3>Grupo 1</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="n1">Elementos Totales ($n_1$):</label>
+                        <input type="number" id="n1" value="59" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="r1">Elementos Seleccionados ($r_1$):</label>
+                        <input type="number" id="r1" value="5" min="0" required>
+                    </div>
+                </div>
+
+                <h3>Grupo 2</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="n2">Elementos Totales ($n_2$):</label>
+                        <input type="number" id="n2" value="35" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="r2">Elementos Seleccionados ($r_2$):</label>
+                        <input type="number" id="r2" value="1" min="0" required>
+                    </div>
+                </div>
+                
+                <button type="button" id="btn-calcular-combinaciones">Calcular Combinaciones</button>
+            </form>
+
+            <div id="resultado-combinaciones" class="result-box hidden">
+                </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Simuladores Interactivos | Desafío Técnico</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
